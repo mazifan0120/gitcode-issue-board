@@ -1,0 +1,85 @@
+name: 生成回复草稿
+
+on:
+  workflow_dispatch:
+    inputs:
+      request_id:
+        description: 页面生成的唯一请求编号
+        required: true
+        type: string
+      issue_key:
+        description: 仓库 ID 与 Issue 编号组成的 key
+        required: true
+        type: string
+      expected_version:
+        description: 点击生成时的讨论版本
+        required: true
+        type: string
+      supplement:
+        description: 用户可选的补充要求
+        required: false
+        default: ""
+        type: string
+
+run-name: "gitcode-board:${{ inputs.request_id }}"
+
+permissions: {}
+
+concurrency:
+  group: gitcode-board-generate-${{ github.repository }}-${{ inputs.issue_key }}
+  cancel-in-progress: false
+
+jobs:
+  authorize:
+    name: 核对操作者与默认分支
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      owner_id: ${{ steps.check.outputs.owner_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: check
+        name: 校验触发者和重跑者
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER_GITHUB_ID: ${{ vars.OWNER_GITHUB_ID }}
+        run: node scripts/authorize.mjs generate.yml
+
+  generate:
+    name: 生成并保存可编辑草稿
+    needs: authorize
+    if: needs.authorize.outputs.owner_id != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      OWNER_GITHUB_ID: ${{ vars.OWNER_GITHUB_ID }}
+      BOARD_ALLOWED_OWNER_ID: ${{ needs.authorize.outputs.owner_id }}
+      BOARD_AUTHORIZED: "true"
+      REQUEST_ID: ${{ inputs.request_id }}
+      ISSUE_KEY: ${{ inputs.issue_key }}
+      EXPECTED_VERSION: ${{ inputs.expected_version }}
+      SUPPLEMENT: ${{ inputs.supplement }}
+      GITCODE_READ_TOKEN: ${{ secrets.GITCODE_READ_TOKEN }}
+      AI_API_KEY: ${{ secrets.AI_API_KEY }}
+      AI_BASE_URL: ${{ vars.AI_BASE_URL }}
+      AI_MODEL: ${{ vars.AI_MODEL }}
+      AI_PROTOCOL: ${{ vars.AI_PROTOCOL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 调用模型生成草稿（不发布）
+        run: node scripts/generate.mjs

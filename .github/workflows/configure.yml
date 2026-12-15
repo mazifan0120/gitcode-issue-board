@@ -1,0 +1,74 @@
+name: 保存仓库设置
+
+on:
+  workflow_dispatch:
+    inputs:
+      request_id:
+        description: 页面生成的唯一请求编号
+        required: true
+        type: string
+      changes:
+        description: 仓库与分析选项的 JSON 变更
+        required: true
+        type: string
+
+run-name: "gitcode-board:${{ inputs.request_id }}"
+
+permissions: {}
+
+concurrency:
+  group: gitcode-board-configure-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  authorize:
+    name: 核对操作者与默认分支
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      owner_id: ${{ steps.check.outputs.owner_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: check
+        name: 校验触发者和重跑者
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER_GITHUB_ID: ${{ vars.OWNER_GITHUB_ID }}
+        run: node scripts/authorize.mjs configure.yml
+
+  configure:
+    name: 校验并保存仓库设置
+    needs: authorize
+    if: needs.authorize.outputs.owner_id != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      OWNER_GITHUB_ID: ${{ vars.OWNER_GITHUB_ID }}
+      BOARD_ALLOWED_OWNER_ID: ${{ needs.authorize.outputs.owner_id }}
+      BOARD_AUTHORIZED: "true"
+      REQUEST_ID: ${{ inputs.request_id }}
+      CONFIGURE_CHANGES: ${{ inputs.changes }}
+      GITCODE_READ_TOKEN: ${{ secrets.GITCODE_READ_TOKEN }}
+      AI_API_KEY: ${{ secrets.AI_API_KEY }}
+      AI_BASE_URL: ${{ vars.AI_BASE_URL }}
+      AI_MODEL: ${{ vars.AI_MODEL }}
+      AI_PROTOCOL: ${{ vars.AI_PROTOCOL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 校验设置、写入 config 并执行首次同步
+        run: node scripts/configure.mjs

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://api.github.com http://127.0.0.1:* http://localhost:*; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>GitCode 个人 Issue 工作台</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+  <script src="site-config.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <aside class="sidebar" aria-label="仓库与 GitHub 连接">
+      <div class="aside-head">
+        <div class="brand">GitCode</div>
+        <div id="account-subtitle" class="aside-subtitle">个人 Issue 工作台</div>
+      </div>
+
+      <div class="side-label"><span>仓库</span><span id="repo-total" class="count">0</span></div>
+      <nav id="repo-nav" class="repo-nav" aria-label="仓库"></nav>
+      <div id="repo-nav-empty" class="side-empty" hidden>连接 GitHub 并配置仓库后，会在这里按仓库汇总。</div>
+
+      <button id="open-settings" class="settings-entry" type="button" hidden>
+        <span aria-hidden="true">⚙</span> 仓库设置
+      </button>
+
+      <div class="side-spacer"></div>
+
+      <div id="sync-progress" class="side-progress" aria-live="polite" hidden></div>
+
+      <footer class="side-footer">
+        <div id="auth-box">
+          <div id="auth-summary" class="auth-summary">
+            <span class="status-dot muted" aria-hidden="true"></span>
+            <span>匿名只读</span>
+          </div>
+          <button id="connect-open" class="link-button" type="button">连接 GitHub</button>
+
+          <form id="connect-form" class="connect-form" hidden novalidate>
+            <label for="github-token">GitHub 个人访问令牌</label>
+            <input id="github-token" name="github-token" type="password" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+            <a class="token-link" href="https://github.com/settings/personal-access-tokens/new?name=GitCode-Issue-Board&amp;actions=write&amp;contents=read" target="_blank" rel="noopener noreferrer">去 GitHub 创建令牌 ↗</a>
+            <p class="fine-print">只勾选看板仓库；授予 <strong>Actions 读写</strong>、<strong>Contents 只读</strong>。令牌只保存在当前页面内存中。</p>
+            <p id="connect-error" class="form-error" role="alert" hidden></p>
+            <div class="connect-actions">
+              <button id="connect-submit" class="button primary" type="submit">连接</button>
+              <button id="connect-cancel" class="button ghost" type="button">取消</button>
+            </div>
+          </form>
+        </div>
+        <p class="privacy-note">公开数据可匿名阅读。编辑与发布仅支持本人操作。</p>
+      </footer>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="title-block">
+          <h1>我负责的 Issue</h1>
+          <p id="sync-state-line" class="title-sub">正在读取公开数据…</p>
+        </div>
+        <div class="top-actions">
+          <span id="last-sync" class="last-sync" aria-live="polite">尚未同步</span>
+          <label class="scope-select-wrap" for="refresh-scope">
+            <span class="sr-only">刷新范围</span>
+            <select id="refresh-scope" class="select" aria-label="刷新范围">
+              <option value="all">全部启用仓库</option>
+            </select>
+          </label>
+          <button id="refresh-button" class="button refresh-button" type="button" title="连接 GitHub 后可手动刷新">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M20 10a8 8 0 0 0-14-4L3 9M3 4V9H8M4 14a8 8 0 0 0 14 4L21 15M21 20V15H16"/></svg>
+            <span>立即刷新</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="global-notice" class="global-notice" role="status" aria-live="polite" hidden></div>
+
+      <div class="filterbar" aria-label="Issue 筛选">
+        <label class="find" for="search-input">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16L21 21"/></svg>
+          <span class="sr-only">搜索</span>
+          <input id="search-input" type="search" placeholder="搜索编号、标题或提交者" autocomplete="off">
+        </label>
+        <div id="status-tabs" class="status-tabs" role="group" aria-label="处理状态"></div>
+        <button id="draft-toggle" class="filter-pill draft-pill" type="button" aria-pressed="false">有草稿 <span class="pill-count">0</span></button>
+      </div>
+
+      <section id="content" class="content" aria-label="Issue 列表" aria-live="polite">
+        <div class="state-card loading-state">正在读取 Issue 列表…</div>
+      </section>
+      <div class="end-note" id="end-note" hidden>已显示全部符合条件的 Issue</div>
+    </main>
+  </div>
+
+  <dialog id="settings-dialog" class="modal" aria-labelledby="settings-title">
+    <div class="modal-card settings-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="settings-title">仓库设置</h2>
+          <p>只同步已启用的公开仓库；保存时由 GitHub Actions 校验权限并写入配置。</p>
+        </div>
+        <button id="settings-close" class="icon-button" type="button" aria-label="关闭设置">✕</button>
+      </div>
+      <div id="settings-errors" class="form-error settings-errors" role="alert" hidden></div>
+      <div class="modal-body">
+        <section class="settings-section">
+          <h3>已配置仓库</h3>
+          <div id="settings-existing" class="settings-existing"></div>
+        </section>
+        <section class="settings-section">
+          <label for="settings-new-repos"><strong>添加 GitCode 仓库</strong><span class="label-hint">每行一个：组织/仓库 或完整 GitCode 地址</span></label>
+          <textarea id="settings-new-repos" rows="4" placeholder="例如：&#10;openfuyao/atlas-api&#10;https://gitcode.com/openfuyao/atlas-sdk" spellcheck="false"></textarea>
+          <p class="fine-print">保存时会校验格式、去重、确认公开可见且读取令牌可以访问；任何新仓库校验失败都不会保存本次改动。</p>
+        </section>
+        <section class="settings-section">
+          <h3>分析选项</h3>
+          <div class="option-grid">
+            <label>最多读取文件数
+              <input id="opt-max-files" type="number" min="1" max="10" step="1" inputmode="numeric">
+            </label>
+            <label>单文件最多字符
+              <input id="opt-max-file-chars" type="number" min="1000" max="30000" step="500" inputmode="numeric">
+            </label>
+            <label>近期讨论最多条数
+              <input id="opt-recent-comments" type="number" min="0" max="50" step="1" inputmode="numeric">
+            </label>
+            <label class="checkbox-label"><input id="opt-related-tests" type="checkbox"> 同时查找相关测试文件</label>
+          </div>
+          <p class="fine-print">证据会从所选版本读取并受总长度限制；这些选项影响之后同步时的分析输入。</p>
+        </section>
+      </div>
+      <div class="modal-actions">
+        <span id="settings-status" class="modal-status" aria-live="polite"></span>
+        <button id="settings-cancel" class="button ghost" type="button">取消</button>
+        <button id="settings-save" class="button primary" type="button">保存设置</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="confirm-dialog" class="modal confirm-modal" aria-labelledby="confirm-title">
+    <div class="modal-card confirm-card">
+      <h2 id="confirm-title">确认操作</h2>
+      <p id="confirm-message"></p>
+      <div class="modal-actions">
+        <button id="confirm-cancel" class="button ghost" type="button">取消</button>
+        <button id="confirm-ok" class="button primary" type="button">确认</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+</body>
+</html>

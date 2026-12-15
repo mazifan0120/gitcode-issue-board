@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>GitCode · 我负责的 Issue（单页预览）</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1a1d21;--gray:#666e7c;--rule:#e1e4eb;--blue:#1d4ed8;--green:#107647;--page:#f6f7f9;--shadow:0 1px 2px #1018280b,0 1px 3px #1018280a}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Liberation Sans","PingFang SC","Noto Sans CJK SC",sans-serif}
+button,input,textarea{font:inherit;color:inherit;background:white;border-radius:8px;border:1px solid var(--rule);padding:6px 13px}
+button,summary{cursor:pointer}
+button:hover{border-color:#819ce2;color:var(--blue)}
+:focus-visible{outline:2px solid #5781f5;outline-offset:2px}
+svg{vertical-align:-3px;margin-right:5px}
+.wrap{display:grid;grid-template-columns:228px minmax(0,1fr);max-width:1400px;margin:auto}
+aside{height:100vh;position:sticky;top:0;display:flex;flex-direction:column;border-right:1px solid var(--rule);padding:22px 14px 16px}
+.brand{font-size:18px;font-weight:700;line-height:1.35}
+.small,small,.meta,footer,aside{font-size:13px;color:var(--gray)}
+.brand,.repo{color:var(--ink)}
+.asideHead{padding:1px 9px 25px}
+.asideHead div+div{margin-top:5px;font-size:12.5px}
+.label,.top,.filter,.row,.foot,.phead,.repo div,.repo small,.by,.identity{display:flex;gap:10px;align-items:center}
+.label{padding:0 9px 8px;justify-content:space-between}
+.count{padding:0 7px;background:#e8eaee;border-radius:20px;font-size:12px}
+.repo{padding:10px 11px;text-align:left;background:transparent;border:1px solid transparent;width:100%;margin-bottom:4px}
+.repo div{font-size:14px;justify-content:space-between;font-weight:600}
+.repo small{margin-top:4px;font-size:12px;gap:12px}
+.repo.active{border-color:var(--rule);background:white;box-shadow:var(--shadow)}
+.repo:not(.active):hover{background:#ebeef3}
+.dot{display:inline-block;width:7px;height:7px;vertical-align:1px;border-radius:50%;background:var(--blue);margin-right:5px}
+.dot.green{background:var(--green)}
+aside footer{margin-top:auto;padding:14px 8px 0;border-top:1px solid var(--rule);font-size:12px}
+.identity{color:#344054;gap:2px;margin-bottom:3px}
+main{padding:22px 28px 28px;min-width:0}
+.push{margin-left:auto}
+h1{font-size:22px;line-height:1.4;margin:0}
+.top button{font-size:13px;padding:6px 14px}
+.filter{margin:17px 0 19px;gap:8px}
+.find{position:relative;flex:1;min-width:150px;margin-right:5px}
+.find svg{position:absolute;left:12px;top:11px;color:#7b818d}
+.find input{width:100%;padding:8px 12px 8px 36px;box-shadow:var(--shadow)}
+.filter button{font-size:13px;border-radius:25px;padding:5px 13px;white-space:nowrap}
+.filter button.selected{font-weight:600;background:#eaf0ff;color:#1d4ed8;border-color:#a5baf3}
+.filter button span{margin-left:5px;font-variant-numeric:tabular-nums}
+details{--accent:var(--blue);--soft:#eef3ff;margin-bottom:11px;border:1px solid var(--rule);box-shadow:var(--shadow);background:#fff;border-radius:11px;overflow:hidden;border-left:3px solid var(--accent)}
+details.done{--accent:var(--green);--soft:#ecf7f1}
+details[open]{border-left:1px solid var(--rule);border-top:3px solid var(--accent);border-radius:13px;margin-bottom:15px}
+summary{list-style:none;padding:12px 16px}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:#fafbfc}
+summary:focus-visible{outline-offset:-3px}
+.row{gap:11px}
+.badge{display:inline-block;color:var(--accent);background:var(--soft);font-weight:600;font-size:12px;line-height:20px;padding:0 9px;border:1px solid color-mix(in srgb,var(--accent) 62%,white);border-radius:20px;white-space:nowrap}
+.num{font-weight:600;color:var(--gray);font-size:14px}
+.title{font-size:15px}
+details[open] .title{font-size:17px}
+.brief{font-size:12.5px;color:var(--gray);white-space:nowrap}
+.chev{color:#687083;display:flex;margin-left:4px}
+.chev svg{margin:0;transition:transform .15s}
+details[open] .chev svg{transform:rotate(90deg)}
+.meta{margin-top:7px;font-size:12.5px}
+details:not([open]) .meta,details[open] .short,details:not([open]) .long{display:none}
+.tag{font-size:12px;padding:2px 7px;border-radius:4px;background:#f0f1f4;color:#616776;margin-left:10px}
+.duo{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--rule)}
+.pane{padding:14px 18px 16px;min-width:0}
+.pane+.pane{border-left:1px solid var(--rule)}
+.phead{font-size:13px;font-weight:600;margin:0 0 8px}
+.phead small{font-weight:400;font-size:12px}
+.pane p{margin:0;line-height:1.75;overflow-wrap:anywhere}
+.pane .extra{font-size:13px;margin-top:10px;color:#4e5663}
+.extra b{color:var(--gray);font-size:12.5px;margin-right:6px}
+code{background:#f2f3f6;border-radius:4px;padding:2px 5px;font:12.5px "Liberation Mono",monospace;color:#3f4d67}
+.editor{padding:13px 18px 14px}
+.editor label{font-size:13px;font-weight:600}
+.editor .small{font-size:12px}
+textarea{display:block;width:100%;resize:vertical;min-height:82px;padding:9px 12px;margin:7px 0 11px;line-height:1.65}
+.foot{gap:8px}
+.foot button{font-size:13px;min-width:76px;padding:5px 15px;border-radius:7px}
+.foot .publish{background:var(--blue);color:white;border-color:var(--blue)}
+.publish:hover{background:#1740ba}
+.foot button:disabled{opacity:.42;cursor:default}
+.end{text-align:center;color:#868d99;font-size:12px;padding-top:6px}
+.empty{text-align:center;color:var(--gray);padding:60px}
+@media(max-width:1000px){.wrap{grid-template-columns:194px minmax(0,1fr)}main{padding:19px}.filter{flex-wrap:wrap}.find{flex-basis:100%}.brief{font-size:12px}.title{font-size:14px}.row{gap:7px}.repo div{font-size:13px}.repo small{gap:6px}.repo{padding:8px}.duo{grid-template-columns:1fr}.pane+.pane{border-left:none;border-top:1px dashed var(--rule)}}
+@media(max-width:800px){.wrap{display:block}aside{position:static;height:auto;border:0;padding:14px 14px 0}.asideHead{display:flex;align-items:center;justify-content:space-between;padding:0 0 9px}.asideHead div+div{margin:0}.label,aside footer,.repo small{display:none}nav{display:flex;overflow:auto;gap:4px}.repo{width:auto;white-space:nowrap;margin:0 0 2px;padding:6px 9px}.repo div{gap:7px}.top h1{font-size:18px}.top .small{font-size:11px}.top button{font-size:12px;padding:5px 8px}.filter{gap:6px;margin:12px 0}.filter button{padding:4px 9px;font-size:12px}.filter button span{margin-left:3px}.find{margin:0}.row{flex-wrap:wrap}.row .title{order:5;width:100%;font-size:15px}.meta{font-size:12px}.tag{display:none}.foot{flex-wrap:wrap}.foot small{width:100%}.foot button{flex:1}.editor,.pane,summary{padding:12px}.editor .by{flex-wrap:wrap}.by small,.phead small{font-size:11px}main{padding:15px 14px}.top{gap:6px}}
+</style>
+<div class="wrap">
+<aside>
+<div class="asideHead"><div class="brand">GitCode</div><div>@yuchen · 每 30 分钟同步</div></div>
+<div class="label">仓库 <span class="count">3</span></div>
+<nav aria-label="仓库"></nav>
+<footer><div class="identity"><i class="dot green"></i>GitHub 已连接</div>本地预览 · 使用示例数据</footer>
+</aside>
+<main>
+<div class="top"><h1>我负责的 Issue</h1><span id="time" class="small push" aria-live="polite">上次同步 10:30</span>
+<button id="refresh"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M20 10a8 8 0 0 0-14-4L3 9M3 4V9H8M4 14a8 8 0 0 0 14 4L21 15M21 20V15H16"/></svg>立即刷新</button></div>
+<div class="filter"><label class="find"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16L21 21"/></svg><input type="search" aria-label="搜索" placeholder="搜索 Issue 编号、标题或提交者"></label><div class="row" id="tabs"></div></div>
+<div id="issues"></div>
+</main>
+</div>
+<script>
+const data=[
+[428,'atlas-api','上传大文件时请求在 30 秒后超时','lin_dev','10:20','缺陷',3,false,
+ '升级到 v2.4.0 后，上传 50 MB 文件时约 30 秒就会收到 504 错误。小文件上传正常。',
+ '已把客户端超时调到 120 秒，还是在 30 秒左右失败。',
+ '建议先排查网关。示例配置将上游读取超时设为 30 秒，与报错时间吻合。还需确认实际部署是否用了这个配置。',
+ 'deploy/nginx.conf:38','感谢补充信息！客户端超时已调到 120 秒，仍在 30 秒左右收到 504。请问上传请求是否经过 Nginx 或其他网关？如果方便，请提供脱敏后的网关超时配置和对应时段的错误日志，便于我们继续排查。'],
+[216,'atlas-sdk','Python SDK 重试时未遵循 Retry-After 响应头','mori','10:02','缺陷',5,false,
+ '服务端返回 429 和 Retry-After 后，客户端仍每秒发送一次请求。','响应头中设置的等待时间为 60 秒。',
+ '重试模块使用固定间隔。建议补充读取响应头的逻辑，并核对等待时间的单位。','sdk/retry.py:46','感谢反馈。请提供 SDK 版本和脱敏后的响应头样例，便于我们验证 429 响应下的重试间隔。'],
+[425,'atlas-api','为批量导出接口增加 CSV 格式支持','ruix','09:36','需求',2,true,
+ '当前批量导出只支持 JSON，希望能直接下载 CSV 文件。','主要在 Excel 里查看中文数据。',
+ '导出模块支持流式写入，建议复用现有分页逻辑，并核对中文编码需求。','src/export.py:72','感谢说明。请问是否有固定的列顺序或编码要求？这会帮助我们确定 CSV 导出的默认行为。'],
+[98,'atlas-docs','快速入门中的环境变量示例与默认配置不一致','kaito','09:07','文档',1,false,
+ '按快速入门配置后启动服务，报错提示未提供有效的访问密钥。','用的是最新版本的安装包。',
+ '快速入门仍使用旧变量名，建议将示例与仓库中的配置模板对齐。','docs/quickstart.md:18','感谢指出。请先对照当前版本的配置模板检查变量名，不要在评论中粘贴实际密钥。'],
+[419,'atlas-api','并发请求下偶发重复创建任务','mia_zhou','08:45','缺陷',7,false,
+ '相同的任务参数在高并发时偶尔会产生两条记录。','并发数在 20 左右时能稳定复现。',
+ '创建前的检查可能存在并发窗口。需确认两个请求是否使用同一个幂等键。','src/tasks.py:101','请补充两个请求的脱敏请求 ID 和时间戳，并确认是否使用了同一个幂等键。谢谢！'],
+[212,'atlas-sdk','支持为单次调用单独设置超时时间','hanxu','昨天','需求',4,true,
+ '希望上传请求可以单独配置更长的超时时间。','其他请求仍然需要沿用默认超时。',
+ '当前客户端共享全局超时值，可以增加调用级可选参数，未传值时使用默认值。','sdk/client.py:59','感谢建议。请问需要分别配置连接超时和读取超时，还是仅需调整请求总时长？']
+];
+const $=q=>document.querySelector(q), tabs=['全部','待处理','已回复','草稿'],repos=['全部仓库',...new Set(data.map(x=>x[1]))];
+let active=0,filter=0;
+const draft=data.map((x,i)=>i===0?x[12]:''),sent=new Set();
+const done=i=>data[i][7]||sent.has(i);
+const count=(r,t)=>data.filter((x,i)=>(!r||x[1]===repos[r])&&[true,!done(i),done(i),!!draft[i].trim()][t]).length;
+const matches=(x,i)=>{const term=$('input').value.trim().toLowerCase();return (!active||x[1]===repos[active])&&[true,!done(i),done(i),!!draft[i].trim()][filter]&&('#'+x[0]+' '+x[1]+' '+x[2]+' @'+x[3]).toLowerCase().includes(term)};
+function menu(){
+ $('nav').innerHTML=repos.map((name,r)=>'<button class="repo '+(r===active?'active':'')+'" onclick="active='+r+';filter=0;render()"><div>'+name+'<span>'+count(r,0)+'</span></div><small><span><i class="dot"></i>待处理 '+count(r,1)+'</span><span><i class="dot green"></i>已回复 '+count(r,2)+'</span></small></button>').join('');
+ $('#tabs').innerHTML=tabs.map((t,j)=>'<button class="'+(j===filter?'selected':'')+'" onclick="filter='+j+';render()">'+t+'<span>'+count(active,j)+'</span></button>').join('')
+}
+function render(keep){
+ menu();let first=true;const root=$('#issues');root.replaceChildren();
+ data.forEach((x,i)=>{
+ if(!matches(x,i))return;
+ const card=document.createElement('details');card.className=done(i)?'done':'';card.dataset.idx=i;
+ card.innerHTML='<summary><div class="row"><span class="badge">'+(done(i)?'已回复':'待处理')+'</span><span class="num">#'+x[0]+'</span><b class="title">'+x[2]+'</b><span class="brief push short">'+x[1]+'　·　'+x[4]+'</span><span class="brief push long">'+x[4]+' 更新</span><span class="chev"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 3.5L10.5 8L6 12.5"/></svg></span></div><div class="meta">'+x[1]+'　·　@'+x[3]+'　·　'+x[6]+' 条评论<span class="tag">'+x[5]+'</span></div></summary>'+
+ '<div class="duo"><div class="pane"><h3 class="phead">问题与讨论</h3><p>'+x[8]+'</p><p class="extra"><b>最新评论</b>'+x[9]+'</p></div><div class="pane"><h3 class="phead">AI 分析<small class="push">未发至 GitCode</small></h3><p>'+x[10]+'</p><p class="extra"><b>依据</b><code>'+x[11]+'</code></p></div></div>'+
+ '<div class="editor"><div class="by"><label for="body'+i+'">回复</label><small class="push" aria-live="polite"></small></div><textarea id="body'+i+'" rows="3" placeholder="写下回复，或点击「生成」获取可编辑的草稿"></textarea><div class="foot"><small>仅发布上方回复框中的内容</small><button class="push generate">生成</button><button class="publish">发布</button></div></div>';
+ root.append(card);const editor=card.querySelector('textarea'),notice=card.querySelector('.by small'),publish=card.querySelector('.publish');
+ const state=()=>{draft[i]=editor.value;publish.disabled=!draft[i].trim();notice.textContent=draft[i].trim()?'草稿 · 可编辑':'';menu()};
+ editor.value=draft[i];publish.disabled=!draft[i].trim();notice.textContent=sent.has(i)?'已模拟发布，未发送到 GitCode':draft[i]?'草稿 · 可编辑':'';
+ editor.oninput=state;
+ card.querySelector('.generate').onclick=()=>{if(editor.value.trim()&&editor.value!==x[12]&&!confirm('用示例回复替换当前草稿？'))return;editor.value=x[12];state();notice.textContent='已生成示例回复 · 可编辑';editor.focus()};
+ publish.onclick=()=>{if(!editor.value.trim())return;sent.add(i);draft[i]='';x[9]=editor.value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");x[6]++;filter=0;render(i)};
+ card.open=(keep===undefined?first:i===keep);first=false;
+ card.ontoggle=()=>{if(card.open&&card.isConnected){const prior=$('details[open]:not([data-idx="'+i+'"])');if(prior){prior.open=false;if(card.getBoundingClientRect().top<0)card.scrollIntoView({block:'start'})}}};
+ });
+ if(first)root.innerHTML='<div class="empty">没有匹配的 Issue</div>';
+}
+$('input').oninput=()=>render();
+$('#refresh').onclick=()=>{const b=$('#refresh');b.disabled=true;$('#time').textContent='正在刷新示例数据…';setTimeout(()=>{b.disabled=false;$('#time').textContent='示例刷新完成 '+new Date().toTimeString().slice(0,5)},600)};
+render();
+</script>
+</html>

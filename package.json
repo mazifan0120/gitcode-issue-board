@@ -1,0 +1,19 @@
+{
+  "name": "gitcode-issue-board",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "GitCode 个人 Issue 工作台：GitHub Pages + GitHub Actions + 数据分支存储",
+  "scripts": {
+    "test": "node --test tests/unit.test.mjs tests/integration.test.mjs tests/e2e.test.mjs",
+    "test:unit": "node --test tests/unit.test.mjs",
+    "test:e2e": "node --test tests/e2e.test.mjs",
+    "preview": "node tests/helpers/preview-server.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.55.0"
+  }
+}

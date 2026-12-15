@@ -1,0 +1,77 @@
+name: 同步 Issue 与 AI 分析
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      request_id:
+        description: 页面生成的唯一请求编号
+        required: true
+        type: string
+      scope:
+        description: '"all" 或已启用仓库 ID 的 JSON 数组'
+        required: false
+        default: "all"
+        type: string
+
+run-name: "gitcode-board:${{ inputs.request_id || format('sched-{0}', github.run_id) }}"
+
+permissions: {}
+
+concurrency:
+  group: gitcode-board-sync-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  authorize:
+    name: 核对定时或手动任务来源
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      owner_id: ${{ steps.check.outputs.owner_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: check
+        name: 校验操作者、重跑者、默认分支与触发事件
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER_GITHUB_ID: ${{ vars.OWNER_GITHUB_ID }}
+        run: node scripts/authorize.mjs sync.yml
+
+  sync:
+    name: 读取指派列表、更新快照并分析
+    needs: authorize
+    if: needs.authorize.outputs.owner_id != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      OWNER_GITHUB_ID: ${{ vars.OWNER_GITHUB_ID }}
+      BOARD_ALLOWED_OWNER_ID: ${{ needs.authorize.outputs.owner_id }}
+      BOARD_AUTHORIZED: "true"
+      REQUEST_ID: ${{ inputs.request_id || format('sched-{0}', github.run_id) }}
+      SYNC_SCOPE: ${{ inputs.scope || 'all' }}
+      GITCODE_READ_TOKEN: ${{ secrets.GITCODE_READ_TOKEN }}
+      AI_API_KEY: ${{ secrets.AI_API_KEY }}
+      AI_BASE_URL: ${{ vars.AI_BASE_URL }}
+      AI_MODEL: ${{ vars.AI_MODEL }}
+      AI_PROTOCOL: ${{ vars.AI_PROTOCOL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 同步快照并按需更新分析
+        run: node scripts/sync.mjs
