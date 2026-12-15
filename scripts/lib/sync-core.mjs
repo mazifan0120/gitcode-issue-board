@@ -151,6 +151,25 @@ function matchCandidateRepository(item, targets) {
   return targets.find((repo) => normalizeFullName(repo.fullName) === normalized) ?? null;
 }
 
+/**
+ * GitCode 不同部署对 `/user/issues` 的 state 参数支持并不一致：官方旧文档使用 progressing，
+ * 但线上部分部署会 400 拒绝该值。此时回退到 state=all，并在本地按开启/进行中过滤，
+ * 仍然读取完整分页；其他错误照常失败，绝不把半页结果当作完整列表。
+ */
+async function listActiveAssignedItems(gitcode) {
+  const openItems = await gitcode.listAssignedIssues("open");
+  try {
+    const progressingItems = await gitcode.listAssignedIssues("progressing");
+    return [...openItems, ...progressingItems];
+  } catch (error) {
+    if (error instanceof AppError && error.status === 400 && /invalid query parameter:\s*state/i.test(error.message)) {
+      const allItems = await gitcode.listAssignedIssues("all");
+      return allItems.filter((item) => item && isActiveState(item.state));
+    }
+    throw error;
+  }
+}
+
 function apiError(error, env) {
   return serializableError(error, secretValuesFromEnv(env));
 }
@@ -560,9 +579,7 @@ export async function runSyncOperation(opts) {
     viewer = await gitcode.getUser();
     allItems = [];
     if (allowedTargets.length) {
-      const openItems = await gitcode.listAssignedIssues("open");
-      const progressingItems = await gitcode.listAssignedIssues("progressing");
-      allItems = [...openItems, ...progressingItems];
+      allItems = await listActiveAssignedItems(gitcode);
     }
   } catch (error) {
     return failWholeSync({

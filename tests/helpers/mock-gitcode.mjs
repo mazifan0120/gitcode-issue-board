@@ -45,6 +45,7 @@ export class MockGitCodeServer {
     this.requestLog = [];
     this.failNext = [];
     this.nextCommentBehavior = null;
+    this.rejectProgressingState = false;
     this._seed();
   }
 
@@ -317,6 +318,10 @@ export class MockGitCodeServer {
       if (!auth) { sendJson(res, 401, { message: "401 Unauthorized" }); return; }
       const state = url.searchParams.get("state") || "open";
       const filter = url.searchParams.get("filter") || "assigned";
+      if (this.rejectProgressingState && state === "progressing") {
+        sendJson(res, 400, { error_code: 400, error_code_name: "UN_KNOW", error_message: "Orchestration error: Invalid query parameter: state, enum value required" });
+        return;
+      }
       let items = [...this.issues.values()].filter((issue) => {
         const repo = this.repos.get(String(issue.repoId));
         if (!repo) return false;

@@ -603,6 +603,25 @@ test("仓库后来变为私有：同步先复核公开性，清出当前公开�
   }
 });
 
+test("GitCode 线上兼容：progressing 查询被 400 拒绝时完整回退 state=all 并本地过滤", async () => {
+  const h = await startHarness();
+  try {
+    h.gitcode.rejectProgressingState = true;
+    const run = await configureInitial(h);
+    assert.equal(run.conclusion, "success", h.logsForRun(run.id));
+    const index = await getIndex(h);
+    assert.deepEqual(index.issues.map((item) => item.key).sort(), ["101-7", "101-9", "102-7", "102-8"]);
+    assert.ok(index.issues.some((item) => item.key === "101-9" && item.state === "progressing"));
+    assert.ok(!index.issues.some((item) => item.key === "101-6"), "closed issue must be filtered out locally");
+    assert.ok(h.gitcode.requestLog.some((entry) => entry.path.includes("/user/issues") && entry.path.includes("state=all")));
+    const request = await h.readDataJson("requests/req-config-0001.json");
+    assert.equal(request.status, "succeeded");
+    assert.equal(request.result.sync.newCount, 4);
+  } finally {
+    await h.close();
+  }
+});
+
 test("权限：非所有者触发工作流被拒绝且不读凭证、不写入；只读 GitHub 令牌无法派发", async () => {
   const h = await startHarness();
   try {
