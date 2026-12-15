@@ -1,0 +1,61 @@
+name: 检查 AI 配置
+
+on:
+  workflow_dispatch:
+
+run-name: "gitcode-board:ai-check-${{ github.run_id }}"
+
+permissions: {}
+
+concurrency:
+  group: gitcode-board-ai-check-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  authorize:
+    name: 核对操作者与默认分支
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      owner_id: ${{ steps.check.outputs.owner_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: check
+        name: 校验触发者和重跑者
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER_GITHUB_ID: ${{ vars.OWNER_GITHUB_ID }}
+        run: node scripts/authorize.mjs ai-health-check.yml
+
+  health:
+    name: 发送一次短测试，不写 Issue
+    needs: authorize
+    if: needs.authorize.outputs.owner_id != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    env:
+      OWNER_GITHUB_ID: ${{ vars.OWNER_GITHUB_ID }}
+      BOARD_ALLOWED_OWNER_ID: ${{ needs.authorize.outputs.owner_id }}
+      BOARD_AUTHORIZED: "true"
+      AI_API_KEY: ${{ secrets.AI_API_KEY }}
+      AI_BASE_URL: ${{ vars.AI_BASE_URL }}
+      AI_MODEL: ${{ vars.AI_MODEL }}
+      AI_PROTOCOL: ${{ vars.AI_PROTOCOL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 调用当前 AI 配置并校验 JSON 返回
+        run: node scripts/check-ai.mjs
