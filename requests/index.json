@@ -1,7 +1,25 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T03:29:37.932Z",
+  "updatedAt": "2026-12-22T03:30:09.410Z",
   "requests": [
+    {
+      "id": "req-f4e1839f-3ff2-4b3d-8ddc-bec2c8d46395",
+      "action": "configure",
+      "status": "running",
+      "createdAt": "2026-12-22T03:30:09.410Z",
+      "updatedAt": "2026-12-22T03:30:09.410Z",
+      "actor": {
+        "id": "257252160",
+        "login": "mazifan0120"
+      },
+      "target": null,
+      "scope": null,
+      "runId": "50963465039",
+      "stage": "validating",
+      "summary": "正在校验仓库地址与访问权限",
+      "result": {},
+      "error": null
+    },
     {
       "id": "req-20077686-cefd-415e-b072-ea2e34eb88c2",
       "action": "configure",
