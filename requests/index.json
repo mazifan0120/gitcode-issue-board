@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T03:32:34.343Z",
+  "updatedAt": "2026-12-22T03:32:45.691Z",
   "requests": [
     {
       "id": "req-66db9a9b-6b5a-44e2-951d-a9619af12007",
       "action": "generate",
-      "status": "running",
+      "status": "succeeded",
       "createdAt": "2026-12-22T03:32:34.343Z",
-      "updatedAt": "2026-12-22T03:32:34.343Z",
+      "updatedAt": "2026-12-22T03:32:45.691Z",
       "actor": {
         "id": "257252160",
         "login": "mazifan0120"
@@ -19,9 +19,14 @@
       },
       "scope": null,
       "runId": "50963931189",
-      "stage": "generating",
-      "summary": "正在生成回复草稿",
-      "result": {},
+      "stage": "done",
+      "summary": "生成稿已保存，可编辑后发布",
+      "result": {
+        "draftPath": "drafts/7452166-49/req-66db9a9b-6b5a-44e2-951d-a9619af12007.json",
+        "sourceVersion": "476b7395e5b19d7c7f7300e4d6eba17d288568b7e57546bb28d49eed9179c02d",
+        "bodyHash": "6e43a3f7ca9be1076bd4960719eed3fdcdbcd124824d010190b61d8568cafa8a",
+        "chars": 601
+      },
       "error": null
     },
     {

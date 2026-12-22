@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "key": "7452166-49",
+  "repoId": "7452166",
+  "issueNumber": "49",
+  "requestId": "req-66db9a9b-6b5a-44e2-951d-a9619af12007",
+  "body": "感谢提出该需求。基于当前 Issue 描述和仓库现状，我们暂未找到与 `/health`、`/metrics` 或 eagle-eye 管理面对接相关的实现或文档，因此目前无法确认是否已有可复用能力，也需要先明确接口范围，再推进实现和评审。建议补充确认以下几点：\n\n1. **接口归属**：`/health` 和 `/metrics` 由哪个组件暴露（eagle-eye、推理服务进程，还是集群网关/代理）？聚合节点、P 节点和 D 节点是否使用统一路径和端口？\n2. **`/health` 语义**：是否对每个推理实例进行主动探测（HTTP/TCP）？超时和重试策略是什么？任一实例异常即返回 `500` 是否符合预期？响应体是否需要返回异常实例列表，便于前端展示？\n3. **`/metrics` 语义**：输出是否为 Prometheus 文本格式？是否需要携带节点角色标签（如 `prefill`、`decode`、`aggregate`）？由每个节点独立暴露，还是由管理面聚合？\n4. **访问与安全**：前端通过 Service、Ingress 还是网关访问？是否需要鉴权、限流或跨域配置？\n\n如已有设计文档、目标文件路径或期望的响应示例，请在 Issue 中补充；也欢迎提交 PR，或在 SIG `sig-ai-inference` 中讨论。待接口约定确认后再推进实现，可避免后续返工。",
+  "createdAt": "2026-12-22T03:32:45.691Z",
+  "sourceVersion": "476b7395e5b19d7c7f7300e4d6eba17d288568b7e57546bb28d49eed9179c02d",
+  "reviewSourceVersion": "476b7395e5b19d7c7f7300e4d6eba17d288568b7e57546bb28d49eed9179c02d",
+  "model": "deepseek-flash",
+  "protocol": "openai"
+}
