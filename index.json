@@ -1,11 +1,64 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T03:29:00.842Z",
-  "syncedAt": null,
-  "lastSuccessfulSyncAt": null,
-  "lastAttemptAt": null,
-  "overallStatus": "empty",
-  "viewer": null,
-  "repos": [],
-  "issues": []
+  "updatedAt": "2026-12-22T03:29:12.933Z",
+  "syncedAt": "2026-12-22T03:29:12.933Z",
+  "lastSuccessfulSyncAt": "2026-12-22T03:29:12.933Z",
+  "lastAttemptAt": "2026-12-22T03:29:12.933Z",
+  "overallStatus": "ok",
+  "viewer": {
+    "id": "68088b6535be640c5a4f6289",
+    "login": "ZifanMa",
+    "name": "mazifan"
+  },
+  "repos": [
+    {
+      "id": "7452166",
+      "fullName": "openFuyao/InferNex",
+      "htmlUrl": "https://gitcode.com/openFuyao/InferNex",
+      "enabled": true,
+      "status": "ok",
+      "stale": false,
+      "accessRevoked": false,
+      "lastAttemptAt": "2026-12-22T03:29:12.933Z",
+      "lastSuccessfulSyncAt": "2026-12-22T03:29:12.933Z",
+      "lastSyncedAt": "2026-12-22T03:29:12.933Z",
+      "error": null
+    }
+  ],
+  "issues": [
+    {
+      "key": "7452166-49",
+      "repoId": "7452166",
+      "repository": {
+        "id": "7452166",
+        "owner": "openFuyao",
+        "name": "InferNex",
+        "fullName": "openFuyao/InferNex",
+        "htmlUrl": "https://gitcode.com/openFuyao/InferNex"
+      },
+      "number": "49",
+      "title": "【需求】【eagle-eye】新增推理集群 /health 健康检查与 /metrics 指标接口",
+      "state": "open",
+      "author": {
+        "login": "gcw_AIHFGJBX",
+        "name": "gcw_AIHFGJBX"
+      },
+      "labels": [
+        "sig/sig-ai-inference",
+        "feature-request"
+      ],
+      "issueType": "需求/Requirement",
+      "commentCount": 1,
+      "updatedAt": "2026-08-06T10:52:06+08:00",
+      "createdAt": "2026-05-19T14:13:36+08:00",
+      "lastCommentAuthor": "openFuyao-bot",
+      "replyState": "pending",
+      "stale": false,
+      "syncedAt": "2026-12-22T03:29:12.933Z",
+      "discussionVersion": "476b7395e5b19d7c7f7300e4d6eba17d288568b7e57546bb28d49eed9179c02d",
+      "htmlUrl": "https://gitcode.com/openFuyao/InferNex/issues/49"
+    }
+  ],
+  "lastSyncRequestId": "req-20077686-cefd-415e-b072-ea2e34eb88c2",
+  "lastSyncError": null
 }

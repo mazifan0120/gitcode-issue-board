@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "repoId": "7452166",
+  "repository": {
+    "id": "7452166",
+    "owner": "openFuyao",
+    "name": "InferNex",
+    "fullName": "openFuyao/InferNex",
+    "htmlUrl": "https://gitcode.com/openFuyao/InferNex",
+    "defaultBranch": "master"
+  },
+  "number": "49",
+  "title": "【需求】【eagle-eye】新增推理集群 /health 健康检查与 /metrics 指标接口",
+  "body": "/health接口需求：前端管理面通过/health接口获取推理集群健康状况，若所有推理实例正常则返回200，有示例不正常返回500 \n/metrics接口需求： 前端管理面对每个推理节点（聚合、P节点、D节点）发起/metrics请求，获取指标信息",
+  "state": "open",
+  "author": {
+    "login": "gcw_AIHFGJBX",
+    "name": "gcw_AIHFGJBX",
+    "id": "69de241370ddee7f0a69d084"
+  },
+  "assignees": [
+    {
+      "login": "zxyyy0119_admin",
+      "name": "zhuxueyi",
+      "id": "6806280d804ab85502708d6e"
+    },
+    {
+      "login": "ZifanMa",
+      "name": "mazifan",
+      "id": "68088b6535be640c5a4f6289"
+    },
+    {
+      "login": "lileqi",
+      "name": "lileqi",
+      "id": "68b4fe502ae69a3454b36caf"
+    }
+  ],
+  "labels": [
+    "sig/sig-ai-inference",
+    "feature-request"
+  ],
+  "issueType": "需求/Requirement",
+  "visibilityReason": "public",
+  "htmlUrl": "https://gitcode.com/openFuyao/InferNex/issues/49",
+  "createdAt": "2026-05-19T14:13:36+08:00",
+  "updatedAt": "2026-08-06T10:52:06+08:00",
+  "comments": [
+    {
+      "id": "171969578",
+      "body": "### 欢迎来到 openFuyao 社区\nHey [@gcw_AIHFGJBX](https://gitcode.com/gcw_AIHFGJBX) , 感谢你对社区的贡献.\n#### 机器人使用手册\n有关指令的使用，可以点击 **[此处](https://gitcode.com/openFuyao/community/blob/master/zh/content/robot/%E7%A4%BE%E5%8C%BA%E5%91%BD%E4%BB%A4%E5%8F%82%E8%80%83%E6%96%87%E6%A1%A3.md)** 查看详情。开发人员可以在每个PR或Issue下方评论特定指令来触发机器人任务。\n#### 联系指引\n有疑问可以联系 SIG: **[sig-ai-inference](https://gitcode.com/openfuyao/community/blob/master/sig/sig-ai-inference/sig-info.yaml)** ,\n维护者是： [@foxbit](https://gitcode.com/foxbit), [@javadoors](https://gitcode.com/javadoors), [@regandy](https://gitcode.com/regandy), [@zhangxyjlu](https://gitcode.com/zhangxyjlu) ,\n审核者是： [@ShiroChen](https://gitcode.com/ShiroChen), [@piamposer-li](https://gitcode.com/piamposer-li), [@qinwenzh](https://gitcode.com/qinwenzh) .",
+      "author": {
+        "login": "openFuyao-bot",
+        "name": "openFuyao-bot",
+        "id": "67d12ee28f4e6b0c27cb7b4d"
+      },
+      "createdAt": "2026-05-19T14:13:39+08:00",
+      "updatedAt": "2026-05-19T14:13:39+08:00",
+      "url": "https://gitcode.com/openFuyao/InferNex/issues/49#issuecomment-171969578"
+    }
+  ],
+  "commentCount": 1,
+  "lastCommentAuthor": "openFuyao-bot",
+  "replyState": "pending",
+  "stale": false,
+  "lastError": null,
+  "syncedAt": "2026-12-22T03:29:12.933Z",
+  "key": "7452166-49",
+  "discussionVersion": "476b7395e5b19d7c7f7300e4d6eba17d288568b7e57546bb28d49eed9179c02d"
+}
