@@ -1,22 +1,27 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T03:29:00.842Z",
+  "updatedAt": "2026-12-22T03:29:12.933Z",
   "requests": [
     {
       "id": "req-20077686-cefd-415e-b072-ea2e34eb88c2",
       "action": "configure",
       "status": "running",
       "createdAt": "2026-12-22T03:29:00.842Z",
-      "updatedAt": "2026-12-22T03:29:00.842Z",
+      "updatedAt": "2026-12-22T03:29:12.933Z",
       "actor": {
         "id": "257252160",
         "login": "mazifan0120"
       },
       "target": null,
-      "scope": null,
+      "scope": {
+        "mode": "selected",
+        "repoIds": [
+          "7452166"
+        ]
+      },
       "runId": "50963359739",
-      "stage": "configured",
-      "summary": "设置已保存，准备首次同步",
+      "stage": "syncing",
+      "summary": "正在读取 GitCode 指派列表与讨论",
       "result": {
         "configured": true,
         "config": {
