@@ -1,7 +1,29 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T03:30:09.410Z",
+  "updatedAt": "2026-12-22T03:32:34.343Z",
   "requests": [
+    {
+      "id": "req-66db9a9b-6b5a-44e2-951d-a9619af12007",
+      "action": "generate",
+      "status": "running",
+      "createdAt": "2026-12-22T03:32:34.343Z",
+      "updatedAt": "2026-12-22T03:32:34.343Z",
+      "actor": {
+        "id": "257252160",
+        "login": "mazifan0120"
+      },
+      "target": {
+        "key": "7452166-49",
+        "repoId": "7452166",
+        "number": "49"
+      },
+      "scope": null,
+      "runId": "50963931189",
+      "stage": "generating",
+      "summary": "正在生成回复草稿",
+      "result": {},
+      "error": null
+    },
     {
       "id": "req-f4e1839f-3ff2-4b3d-8ddc-bec2c8d46395",
       "action": "configure",
