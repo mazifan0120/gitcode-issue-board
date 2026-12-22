@@ -3,7 +3,7 @@
   "id": "req-20077686-cefd-415e-b072-ea2e34eb88c2",
   "action": "configure",
   "status": "running",
-  "stage": "validating",
+  "stage": "configured",
   "actor": {
     "id": "257252160",
     "login": "mazifan0120"
@@ -11,8 +11,20 @@
   "runId": "50963359739",
   "target": null,
   "scope": null,
-  "summary": "正在校验仓库地址与访问权限",
-  "result": {},
+  "summary": "设置已保存，准备首次同步",
+  "result": {
+    "configured": true,
+    "config": {
+      "repoCount": 1,
+      "enabledCount": 1
+    },
+    "sync": null,
+    "analysis": null
+  },
   "createdAt": "2026-12-22T03:29:00.842Z",
-  "updatedAt": "2026-12-22T03:29:00.842Z"
+  "updatedAt": "2026-12-22T03:29:00.842Z",
+  "syncRepoIds": [
+    "7452166"
+  ],
+  "error": null
 }

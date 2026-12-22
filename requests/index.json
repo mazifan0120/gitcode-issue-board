@@ -15,9 +15,17 @@
       "target": null,
       "scope": null,
       "runId": "50963359739",
-      "stage": "validating",
-      "summary": "正在校验仓库地址与访问权限",
-      "result": {},
+      "stage": "configured",
+      "summary": "设置已保存，准备首次同步",
+      "result": {
+        "configured": true,
+        "config": {
+          "repoCount": 1,
+          "enabledCount": 1
+        },
+        "sync": null,
+        "analysis": null
+      },
       "error": null
     }
   ]

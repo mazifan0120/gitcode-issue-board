@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-22T03:29:00.842Z",
+  "updatedBy": "257252160",
+  "analysis": {
+    "maxFiles": 6,
+    "maxFileChars": 8000,
+    "maxTotalChars": 32000,
+    "recentComments": 12,
+    "includeRelatedTests": true
+  },
+  "repos": [
+    {
+      "id": "7452166",
+      "owner": "openFuyao",
+      "name": "InferNex",
+      "fullName": "openFuyao/InferNex",
+      "htmlUrl": "https://gitcode.com/openFuyao/InferNex",
+      "defaultBranch": "master",
+      "public": true,
+      "enabled": true,
+      "addedAt": "2026-12-22T03:29:00.842Z",
+      "updatedAt": "2026-12-22T03:29:00.842Z",
+      "addedBy": "257252160",
+      "validatedAt": "2026-12-22T03:29:00.842Z"
+    }
+  ]
+}
