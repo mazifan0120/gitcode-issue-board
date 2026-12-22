@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "key": "7452166-49",
+  "repoId": "7452166",
+  "issueNumber": "49",
+  "status": "ready",
+  "stale": false,
+  "staleReason": "",
+  "sourceVersion": "476b7395e5b19d7c7f7300e4d6eba17d288568b7e57546bb28d49eed9179c02d",
+  "evidenceVersion": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "latestSourceVersion": "476b7395e5b19d7c7f7300e4d6eba17d288568b7e57546bb28d49eed9179c02d",
+  "latestEvidenceVersion": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "evidenceRef": {
+    "ref": "master",
+    "refType": "default",
+    "requestedVersion": "",
+    "matchedVersion": false,
+    "note": ""
+  },
+  "evidence": [
+    {
+      "id": "C171969578",
+      "type": "comment",
+      "commentId": "171969578",
+      "author": {
+        "login": "openFuyao-bot",
+        "name": "openFuyao-bot",
+        "id": "67d12ee28f4e6b0c27cb7b4d"
+      },
+      "createdAt": "2026-05-19T14:13:39+08:00",
+      "url": "https://gitcode.com/openFuyao/InferNex/issues/49#issuecomment-171969578",
+      "excerpt": "### 欢迎来到 openFuyao 社区\nHey [@gcw_AIHFGJBX](https://gitcode.com/gcw_AIHFGJBX) , 感谢你对社区的贡献.\n#### 机器人使用手册\n有关指令的使用，可以点击 **[此处](https://gitcode.com/openFuyao/community/blob/master/zh/content/robot/%E7%A4%BE%E5%8C%BA%E5%91%BD%E4%BB%A4%E5%8F%82%E8%80%83%E6%96%87%E6%A1%A3.md)** 查看详情。开发人员可以在每个PR或Issue下方评论特定指令来触发机器人任务。\n#### 联系指引\n有疑问可以联系 SIG: **[sig-ai-inference](https://gitcode.com/openfuyao/community/blob/master/sig/sig-ai-inference/sig-info.yaml)** ,\n维护者是： [@foxbit](https://gitcode.com/foxbit), [@javadoors](https://gitcode.com/javadoors), [@regandy](https://gitcode.com/regandy), [@zhangxyjlu](https://gitcode.com/zhangxyjlu) ,\n审核者是： [@ShiroChen](https://gitcode.com/ShiroChen), [@piamposer-li](https://gitcode.com/piamposer-li), [@qinwenzh](https://gitcode.com/qinwenzh) ."
+    }
+  ],
+  "evidenceNotes": [],
+  "objectiveEvidenceAvailable": false,
+  "summary": "仓库中未读取到与问题直接相关的文件证据，暂不能判断原因。",
+  "evidenceSufficient": false,
+  "evidenceNote": "未找到 README、Issue 提到的文件或相关测试。",
+  "knownFacts": [],
+  "possibleCauses": [],
+  "missingInfo": [
+    "请补充相关文件路径、版本、报错日志或最小复现信息。"
+  ],
+  "nextSteps": [
+    {
+      "text": "补充可公开的复现步骤与相关文件位置后，再重新同步以更新分析。",
+      "citations": []
+    }
+  ],
+  "generatedAt": "2026-12-22T03:29:12.933Z",
+  "lastAttemptAt": "2026-12-22T03:29:12.933Z",
+  "model": null,
+  "protocol": null,
+  "error": null
+}
