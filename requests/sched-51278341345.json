@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "sched-51278341345",
+  "action": "sync",
+  "status": "running",
+  "stage": "syncing",
+  "actor": {
+    "id": "257252160",
+    "login": "mazifan0120"
+  },
+  "runId": "51278341345",
+  "scope": {
+    "mode": "all",
+    "repoIds": [
+      "7452166"
+    ]
+  },
+  "target": null,
+  "summary": "正在读取 GitCode 指派列表与讨论",
+  "result": {},
+  "createdAt": "2026-12-23T07:41:10.636Z",
+  "updatedAt": "2026-12-23T07:41:10.636Z"
+}
