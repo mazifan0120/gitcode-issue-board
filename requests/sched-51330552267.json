@@ -3,7 +3,7 @@
   "id": "sched-51330552267",
   "action": "sync",
   "status": "running",
-  "stage": "syncing",
+  "stage": "analyzing",
   "actor": {
     "id": "257252160",
     "login": "mazifan0120"
@@ -16,8 +16,37 @@
     ]
   },
   "target": null,
-  "summary": "正在读取 GitCode 指派列表与讨论",
-  "result": {},
+  "summary": "快照已同步，正在检查并更新 AI 分析",
+  "result": {
+    "sync": {
+      "status": "ok",
+      "syncedAt": "2026-12-23T12:19:50.150Z",
+      "newCount": 0,
+      "updatedCount": 0,
+      "refreshedCount": 0,
+      "removedCount": 0,
+      "unchangedCount": 1,
+      "failedCount": 0,
+      "repos": [
+        {
+          "id": "7452166",
+          "fullName": "openFuyao/InferNex",
+          "status": "ok",
+          "stale": false
+        }
+      ],
+      "warning": ""
+    },
+    "analysis": {
+      "status": "running",
+      "analyzed": 0,
+      "reused": 0,
+      "insufficient": 0,
+      "failed": 0,
+      "unavailable": 0,
+      "errors": []
+    }
+  },
   "createdAt": "2026-12-23T12:19:50.150Z",
   "updatedAt": "2026-12-23T12:19:50.150Z"
 }
