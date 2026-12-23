@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T09:15:38.197Z",
+  "updatedAt": "2026-12-23T09:16:10.546Z",
   "requests": [
     {
       "id": "sched-51295506927",
       "action": "sync",
-      "status": "running",
+      "status": "succeeded",
       "createdAt": "2026-12-23T09:15:38.197Z",
-      "updatedAt": "2026-12-23T09:15:38.197Z",
+      "updatedAt": "2026-12-23T09:16:10.546Z",
       "actor": {
         "id": "257252160",
         "login": "mazifan0120"
@@ -20,8 +20,8 @@
         ]
       },
       "runId": "51295506927",
-      "stage": "analyzing",
-      "summary": "快照已同步，正在检查并更新 AI 分析",
+      "stage": "done",
+      "summary": "新增 0、更新 0、移出 0",
       "result": {
         "sync": {
           "status": "ok",
@@ -40,12 +40,13 @@
               "stale": false
             }
           ],
-          "warning": ""
+          "warning": "",
+          "summary": "新增 0、更新 0、移出 0"
         },
         "analysis": {
-          "status": "running",
+          "status": "ok",
           "analyzed": 0,
-          "reused": 0,
+          "reused": 1,
           "insufficient": 0,
           "failed": 0,
           "unavailable": 0,
