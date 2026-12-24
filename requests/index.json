@@ -20,9 +20,38 @@
         ]
       },
       "runId": "51636394232",
-      "stage": "syncing",
-      "summary": "正在读取 GitCode 指派列表与讨论",
-      "result": {},
+      "stage": "analyzing",
+      "summary": "快照已同步，正在检查并更新 AI 分析",
+      "result": {
+        "sync": {
+          "status": "ok",
+          "syncedAt": "2026-12-24T17:40:24.405Z",
+          "newCount": 0,
+          "updatedCount": 0,
+          "refreshedCount": 0,
+          "removedCount": 0,
+          "unchangedCount": 1,
+          "failedCount": 0,
+          "repos": [
+            {
+              "id": "7452166",
+              "fullName": "openFuyao/InferNex",
+              "status": "ok",
+              "stale": false
+            }
+          ],
+          "warning": ""
+        },
+        "analysis": {
+          "status": "running",
+          "analyzed": 0,
+          "reused": 0,
+          "insufficient": 0,
+          "failed": 0,
+          "unavailable": 0,
+          "errors": []
+        }
+      },
       "error": null
     },
     {
