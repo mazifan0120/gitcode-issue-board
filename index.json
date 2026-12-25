@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T20:40:50.704Z",
-  "syncedAt": "2026-12-25T20:40:50.704Z",
-  "lastSuccessfulSyncAt": "2026-12-25T20:40:50.704Z",
-  "lastAttemptAt": "2026-12-25T20:40:50.704Z",
+  "updatedAt": "2026-12-25T21:12:45.468Z",
+  "syncedAt": "2026-12-25T21:12:45.468Z",
+  "lastSuccessfulSyncAt": "2026-12-25T21:12:45.468Z",
+  "lastAttemptAt": "2026-12-25T21:12:45.468Z",
   "overallStatus": "ok",
   "viewer": {
     "id": "68088b6535be640c5a4f6289",
@@ -19,9 +19,9 @@
       "status": "ok",
       "stale": false,
       "accessRevoked": false,
-      "lastAttemptAt": "2026-12-25T20:40:50.704Z",
-      "lastSuccessfulSyncAt": "2026-12-25T20:40:50.704Z",
-      "lastSyncedAt": "2026-12-25T20:40:50.704Z",
+      "lastAttemptAt": "2026-12-25T21:12:45.468Z",
+      "lastSuccessfulSyncAt": "2026-12-25T21:12:45.468Z",
+      "lastSyncedAt": "2026-12-25T21:12:45.468Z",
       "error": null
     }
   ],
@@ -59,6 +59,6 @@
       "htmlUrl": "https://gitcode.com/openFuyao/InferNex/issues/49"
     }
   ],
-  "lastSyncRequestId": "sched-51844990387",
+  "lastSyncRequestId": "sched-51848718487",
   "lastSyncError": null
 }
