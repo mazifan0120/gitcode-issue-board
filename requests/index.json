@@ -1,7 +1,30 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T07:15:09.173Z",
+  "updatedAt": "2026-12-26T07:40:49.742Z",
   "requests": [
+    {
+      "id": "sched-51916821779",
+      "action": "sync",
+      "status": "running",
+      "createdAt": "2026-12-26T07:40:49.742Z",
+      "updatedAt": "2026-12-26T07:40:49.742Z",
+      "actor": {
+        "id": "257252160",
+        "login": "mazifan0120"
+      },
+      "target": null,
+      "scope": {
+        "mode": "all",
+        "repoIds": [
+          "7452166"
+        ]
+      },
+      "runId": "51916821779",
+      "stage": "syncing",
+      "summary": "正在读取 GitCode 指派列表与讨论",
+      "result": {},
+      "error": null
+    },
     {
       "id": "sched-51914069896",
       "action": "sync",
@@ -10490,32 +10513,6 @@
         "sourceVersion": "476b7395e5b19d7c7f7300e4d6eba17d288568b7e57546bb28d49eed9179c02d",
         "bodyHash": "6e43a3f7ca9be1076bd4960719eed3fdcdbcd124824d010190b61d8568cafa8a",
         "chars": 601
-      },
-      "error": null
-    },
-    {
-      "id": "req-f4e1839f-3ff2-4b3d-8ddc-bec2c8d46395",
-      "action": "configure",
-      "status": "succeeded",
-      "createdAt": "2026-12-22T03:30:09.410Z",
-      "updatedAt": "2026-12-22T03:30:09.410Z",
-      "actor": {
-        "id": "257252160",
-        "login": "mazifan0120"
-      },
-      "target": null,
-      "scope": null,
-      "runId": "50963465039",
-      "stage": "done",
-      "summary": "设置已保存",
-      "result": {
-        "configured": true,
-        "config": {
-          "repoCount": 1,
-          "enabledCount": 1
-        },
-        "sync": null,
-        "analysis": null
       },
       "error": null
     }
