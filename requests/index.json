@@ -1,7 +1,30 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T06:43:49.993Z",
+  "updatedAt": "2026-12-26T07:14:44.297Z",
   "requests": [
+    {
+      "id": "sched-51914069896",
+      "action": "sync",
+      "status": "running",
+      "createdAt": "2026-12-26T07:14:44.297Z",
+      "updatedAt": "2026-12-26T07:14:44.297Z",
+      "actor": {
+        "id": "257252160",
+        "login": "mazifan0120"
+      },
+      "target": null,
+      "scope": {
+        "mode": "all",
+        "repoIds": [
+          "7452166"
+        ]
+      },
+      "runId": "51914069896",
+      "stage": "syncing",
+      "summary": "正在读取 GitCode 指派列表与讨论",
+      "result": {},
+      "error": null
+    },
     {
       "id": "sched-51910825757",
       "action": "sync",
@@ -10463,64 +10486,6 @@
         },
         "sync": null,
         "analysis": null
-      },
-      "error": null
-    },
-    {
-      "id": "req-20077686-cefd-415e-b072-ea2e34eb88c2",
-      "action": "configure",
-      "status": "succeeded",
-      "createdAt": "2026-12-22T03:29:00.842Z",
-      "updatedAt": "2026-12-22T03:29:37.932Z",
-      "actor": {
-        "id": "257252160",
-        "login": "mazifan0120"
-      },
-      "target": null,
-      "scope": {
-        "mode": "selected",
-        "repoIds": [
-          "7452166"
-        ]
-      },
-      "runId": "50963359739",
-      "stage": "done",
-      "summary": "新增 1、更新 0、移出 0",
-      "result": {
-        "configured": true,
-        "config": {
-          "repoCount": 1,
-          "enabledCount": 1
-        },
-        "sync": {
-          "status": "ok",
-          "syncedAt": "2026-12-22T03:29:12.933Z",
-          "newCount": 1,
-          "updatedCount": 0,
-          "refreshedCount": 0,
-          "removedCount": 0,
-          "unchangedCount": 0,
-          "failedCount": 0,
-          "repos": [
-            {
-              "id": "7452166",
-              "fullName": "openFuyao/InferNex",
-              "status": "ok",
-              "stale": false
-            }
-          ],
-          "warning": "",
-          "summary": "新增 1、更新 0、移出 0"
-        },
-        "analysis": {
-          "status": "ok",
-          "analyzed": 0,
-          "reused": 0,
-          "insufficient": 1,
-          "failed": 0,
-          "unavailable": 0,
-          "errors": []
-        }
       },
       "error": null
     }
