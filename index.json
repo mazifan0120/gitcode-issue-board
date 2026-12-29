@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T01:03:02.586Z",
-  "syncedAt": "2026-12-29T00:37:15.216Z",
-  "lastSuccessfulSyncAt": "2026-12-29T00:37:15.216Z",
-  "lastAttemptAt": "2026-12-29T01:03:02.586Z",
-  "overallStatus": "failed",
+  "updatedAt": "2026-12-29T01:20:43.136Z",
+  "syncedAt": "2026-12-29T01:20:43.136Z",
+  "lastSuccessfulSyncAt": "2026-12-29T01:20:43.136Z",
+  "lastAttemptAt": "2026-12-29T01:20:43.136Z",
+  "overallStatus": "ok",
   "viewer": {
     "id": "68088b6535be640c5a4f6289",
     "login": "ZifanMa",
@@ -16,16 +16,13 @@
       "fullName": "openFuyao/InferNex",
       "htmlUrl": "https://gitcode.com/openFuyao/InferNex",
       "enabled": true,
-      "status": "failed",
-      "stale": true,
+      "status": "ok",
+      "stale": false,
       "accessRevoked": false,
-      "lastAttemptAt": "2026-12-29T01:03:02.586Z",
-      "lastSuccessfulSyncAt": "2026-12-29T00:37:15.216Z",
-      "lastSyncedAt": "2026-12-29T00:37:15.216Z",
-      "error": {
-        "code": "gitcode_network_error",
-        "message": "无法连接 GitCode"
-      }
+      "lastAttemptAt": "2026-12-29T01:20:43.136Z",
+      "lastSuccessfulSyncAt": "2026-12-29T01:20:43.136Z",
+      "lastSyncedAt": "2026-12-29T01:20:43.136Z",
+      "error": null
     }
   ],
   "issues": [
@@ -56,15 +53,12 @@
       "createdAt": "2026-05-19T14:13:36+08:00",
       "lastCommentAuthor": "openFuyao-bot",
       "replyState": "pending",
-      "stale": true,
-      "syncedAt": "2026-12-22T03:29:12.933Z",
+      "stale": false,
+      "syncedAt": "2026-12-29T01:20:43.136Z",
       "discussionVersion": "476b7395e5b19d7c7f7300e4d6eba17d288568b7e57546bb28d49eed9179c02d",
       "htmlUrl": "https://gitcode.com/openFuyao/InferNex/issues/49"
     }
   ],
-  "lastSyncRequestId": "sched-52418255393",
-  "lastSyncError": {
-    "code": "gitcode_network_error",
-    "message": "无法连接 GitCode"
-  }
+  "lastSyncRequestId": "sched-52424234682",
+  "lastSyncError": null
 }
