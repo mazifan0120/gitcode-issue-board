@@ -1,7 +1,30 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T22:40:59.674Z",
+  "updatedAt": "2026-12-29T23:13:33.903Z",
   "requests": [
+    {
+      "id": "sched-52634565071",
+      "action": "sync",
+      "status": "running",
+      "createdAt": "2026-12-29T23:13:33.903Z",
+      "updatedAt": "2026-12-29T23:13:33.903Z",
+      "actor": {
+        "id": "257252160",
+        "login": "mazifan0120"
+      },
+      "target": null,
+      "scope": {
+        "mode": "all",
+        "repoIds": [
+          "7452166"
+        ]
+      },
+      "runId": "52634565071",
+      "stage": "syncing",
+      "summary": "正在读取 GitCode 指派列表与讨论",
+      "result": {},
+      "error": null
+    },
     {
       "id": "sched-52629413124",
       "action": "sync",
@@ -10408,59 +10431,6 @@
         "sync": {
           "status": "ok",
           "syncedAt": "2026-12-25T20:14:00.768Z",
-          "newCount": 0,
-          "updatedCount": 0,
-          "refreshedCount": 0,
-          "removedCount": 0,
-          "unchangedCount": 1,
-          "failedCount": 0,
-          "repos": [
-            {
-              "id": "7452166",
-              "fullName": "openFuyao/InferNex",
-              "status": "ok",
-              "stale": false
-            }
-          ],
-          "warning": "",
-          "summary": "新增 0、更新 0、移出 0"
-        },
-        "analysis": {
-          "status": "ok",
-          "analyzed": 0,
-          "reused": 1,
-          "insufficient": 0,
-          "failed": 0,
-          "unavailable": 0,
-          "errors": []
-        }
-      },
-      "error": null
-    },
-    {
-      "id": "sched-51837938180",
-      "action": "sync",
-      "status": "succeeded",
-      "createdAt": "2026-12-25T19:40:57.752Z",
-      "updatedAt": "2026-12-25T19:41:22.850Z",
-      "actor": {
-        "id": "257252160",
-        "login": "mazifan0120"
-      },
-      "target": null,
-      "scope": {
-        "mode": "all",
-        "repoIds": [
-          "7452166"
-        ]
-      },
-      "runId": "51837938180",
-      "stage": "done",
-      "summary": "新增 0、更新 0、移出 0",
-      "result": {
-        "sync": {
-          "status": "ok",
-          "syncedAt": "2026-12-25T19:40:57.752Z",
           "newCount": 0,
           "updatedCount": 0,
           "refreshedCount": 0,
