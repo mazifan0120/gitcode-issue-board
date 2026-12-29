@@ -5,7 +5,7 @@
     {
       "id": "sched-52421752376",
       "action": "sync",
-      "status": "running",
+      "status": "failed",
       "createdAt": "2026-12-29T01:03:02.586Z",
       "updatedAt": "2026-12-29T01:03:02.586Z",
       "actor": {
@@ -20,10 +20,41 @@
         ]
       },
       "runId": "52421752376",
-      "stage": "syncing",
-      "summary": "正在读取 GitCode 指派列表与讨论",
-      "result": {},
-      "error": null
+      "stage": "done",
+      "summary": "同步失败：新增 0、更新 0、移出 0；无法连接 GitCode",
+      "result": {
+        "sync": {
+          "status": "failed",
+          "syncedAt": null,
+          "newCount": 0,
+          "updatedCount": 0,
+          "refreshedCount": 0,
+          "removedCount": 0,
+          "unchangedCount": 0,
+          "failedCount": 0,
+          "repos": [
+            {
+              "id": "7452166",
+              "status": "failed",
+              "error": "无法连接 GitCode"
+            }
+          ],
+          "warning": "无法连接 GitCode"
+        },
+        "analysis": {
+          "status": "skipped",
+          "analyzed": 0,
+          "reused": 0,
+          "insufficient": 0,
+          "failed": 0,
+          "unavailable": 0,
+          "errors": []
+        }
+      },
+      "error": {
+        "code": "gitcode_network_error",
+        "message": "无法连接 GitCode"
+      }
     },
     {
       "id": "sched-52418255393",
