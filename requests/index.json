@@ -1,7 +1,30 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-02T02:40:29.702Z",
+  "updatedAt": "2027-01-02T03:15:16.074Z",
   "requests": [
+    {
+      "id": "sched-53240707107",
+      "action": "sync",
+      "status": "running",
+      "createdAt": "2027-01-02T03:15:16.074Z",
+      "updatedAt": "2027-01-02T03:15:16.074Z",
+      "actor": {
+        "id": "257252160",
+        "login": "mazifan0120"
+      },
+      "target": null,
+      "scope": {
+        "mode": "all",
+        "repoIds": [
+          "7452166"
+        ]
+      },
+      "runId": "53240707107",
+      "stage": "syncing",
+      "summary": "正在读取 GitCode 指派列表与讨论",
+      "result": {},
+      "error": null
+    },
     {
       "id": "sched-53237082996",
       "action": "sync",
@@ -10413,59 +10436,6 @@
         "code": "gitcode_network_error",
         "message": "无法连接 GitCode"
       }
-    },
-    {
-      "id": "sched-52418255393",
-      "action": "sync",
-      "status": "succeeded",
-      "createdAt": "2026-12-29T00:37:15.216Z",
-      "updatedAt": "2026-12-29T00:37:40.309Z",
-      "actor": {
-        "id": "257252160",
-        "login": "mazifan0120"
-      },
-      "target": null,
-      "scope": {
-        "mode": "all",
-        "repoIds": [
-          "7452166"
-        ]
-      },
-      "runId": "52418255393",
-      "stage": "done",
-      "summary": "新增 0、更新 0、移出 0",
-      "result": {
-        "sync": {
-          "status": "ok",
-          "syncedAt": "2026-12-29T00:37:15.216Z",
-          "newCount": 0,
-          "updatedCount": 0,
-          "refreshedCount": 0,
-          "removedCount": 0,
-          "unchangedCount": 1,
-          "failedCount": 0,
-          "repos": [
-            {
-              "id": "7452166",
-              "fullName": "openFuyao/InferNex",
-              "status": "ok",
-              "stale": false
-            }
-          ],
-          "warning": "",
-          "summary": "新增 0、更新 0、移出 0"
-        },
-        "analysis": {
-          "status": "ok",
-          "analyzed": 0,
-          "reused": 1,
-          "insufficient": 0,
-          "failed": 0,
-          "unavailable": 0,
-          "errors": []
-        }
-      },
-      "error": null
     },
     {
       "id": "sched-52283129613",
