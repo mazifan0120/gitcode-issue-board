@@ -1,7 +1,30 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-02T03:15:38.421Z",
+  "updatedAt": "2027-01-02T03:40:30.086Z",
   "requests": [
+    {
+      "id": "sched-53243313373",
+      "action": "sync",
+      "status": "running",
+      "createdAt": "2027-01-02T03:40:30.086Z",
+      "updatedAt": "2027-01-02T03:40:30.086Z",
+      "actor": {
+        "id": "257252160",
+        "login": "mazifan0120"
+      },
+      "target": null,
+      "scope": {
+        "mode": "all",
+        "repoIds": [
+          "7452166"
+        ]
+      },
+      "runId": "53243313373",
+      "stage": "syncing",
+      "summary": "正在读取 GitCode 指派列表与讨论",
+      "result": {},
+      "error": null
+    },
     {
       "id": "sched-53240707107",
       "action": "sync",
@@ -10412,60 +10435,6 @@
         }
       },
       "error": null
-    },
-    {
-      "id": "sched-52421752376",
-      "action": "sync",
-      "status": "failed",
-      "createdAt": "2026-12-29T01:03:02.586Z",
-      "updatedAt": "2026-12-29T01:03:02.586Z",
-      "actor": {
-        "id": "257252160",
-        "login": "mazifan0120"
-      },
-      "target": null,
-      "scope": {
-        "mode": "all",
-        "repoIds": [
-          "7452166"
-        ]
-      },
-      "runId": "52421752376",
-      "stage": "done",
-      "summary": "同步失败：新增 0、更新 0、移出 0；无法连接 GitCode",
-      "result": {
-        "sync": {
-          "status": "failed",
-          "syncedAt": null,
-          "newCount": 0,
-          "updatedCount": 0,
-          "refreshedCount": 0,
-          "removedCount": 0,
-          "unchangedCount": 0,
-          "failedCount": 0,
-          "repos": [
-            {
-              "id": "7452166",
-              "status": "failed",
-              "error": "无法连接 GitCode"
-            }
-          ],
-          "warning": "无法连接 GitCode"
-        },
-        "analysis": {
-          "status": "skipped",
-          "analyzed": 0,
-          "reused": 0,
-          "insufficient": 0,
-          "failed": 0,
-          "unavailable": 0,
-          "errors": []
-        }
-      },
-      "error": {
-        "code": "gitcode_network_error",
-        "message": "无法连接 GitCode"
-      }
     },
     {
       "id": "sched-52283129613",
